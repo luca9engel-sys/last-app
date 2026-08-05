@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..112,400..900&family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════════════
+   FARBEN
+   Neutrale Graustufen (R=G=B). Ein Akzent, reserviert für
+   Aktionen und "erledigt" — nie als Dekoration.
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --canvas:      250 250 250;
+  --surface:     255 255 255;
+  --surface-alt: 245 245 245;
+  --recess:      241 241 241;
+  --edge:        222 222 222;
+  --edge-soft:   234 234 234;
+
+  --ink:         9 9 9;
+  --ink-2:       58 58 58;
+  --ink-3:       112 112 112;
+  --ink-4:       154 154 154;
+
+  --accent:      22 163 92;
+  --accent-hi:   36 190 112;
+  --accent-ink:  255 255 255;
+
+  --ok:          32 138 84;
+  --warn:        168 112 16;
+  --danger:      206 44 38;
+
+  /* Kategorietöne — nur als schmaler Marker, nie als Fläche */
+  --cat-pull:    72 104 158;
+  --cat-push:    158 84 76;
+  --cat-legs:    104 128 84;
+  --cat-posture: 124 92 148;
+  --cat-core:    150 120 72;
+
+  --lift-1: 0 0 0 1px rgb(0 0 0 / .07);
+  --lift-2: 0 0 0 1px rgb(0 0 0 / .09);
+  --lift-3: 0 0 0 1px rgb(0 0 0 / .11), 0 8px 28px -18px rgb(0 0 0 / .3);
+  --lift-4: 0 0 0 1px rgb(0 0 0 / .12), 0 18px 44px -22px rgb(0 0 0 / .35);
+
+  --scrim: 14 14 14;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas:      0 0 0;
+  --surface:     26 26 26;
+  --surface-alt: 36 36 36;
+  --recess:      20 20 20;
+  --edge:        56 56 56;
+  --edge-soft:   36 36 36;
+
+  --ink:         255 255 255;
+  --ink-2:       216 216 216;
+  --ink-3:       150 150 150;
+  --ink-4:       108 108 108;
+
+  --accent:      48 209 120;
+  --accent-hi:   72 224 140;
+  --accent-ink:  0 0 0;
+
+  --ok:          52 199 120;
+  --warn:        250 190 70;
+  --danger:      255 88 80;
+
+  --cat-pull:    128 162 220;
+  --cat-push:    220 138 128;
+  --cat-legs:    164 190 132;
+  --cat-posture: 186 150 208;
+  --cat-core:    210 178 120;
+
+  --lift-1: 0 0 0 1px rgb(255 255 255 / .09);
+  --lift-2: 0 0 0 1px rgb(255 255 255 / .11);
+  --lift-3: 0 0 0 1px rgb(255 255 255 / .13);
+  --lift-4: 0 0 0 1px rgb(255 255 255 / .15), 0 20px 50px -20px rgb(0 0 0 / .8);
+
+  --scrim: 0 0 0;
+  color-scheme: dark;
+}
+
+html, body { background: rgb(var(--canvas)); color: rgb(var(--ink)); }
+body {
+  font-family: Inter, -apple-system, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BEWEGUNG
+   Kurven nach Zweck getrennt. Enter immer ease-out (sofortige
+   Reaktion), Exit schneller als Enter, nie ease-in.
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --ease-out:    cubic-bezier(.23, 1, .32, 1);
+  --ease-inout:  cubic-bezier(.77, 0, .175, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+
+  --t-press:  120ms;
+  --t-enter:  260ms;
+  --t-exit:   180ms;
+  --t-sheet:  380ms;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TYPOGRAFIE
+   Tracking ist größenspezifisch: große Typo enger, Fließtext
+   neutral, Kleintext leicht offener.
+   ══════════════════════════════════════════════════════════════ */
+.t-hero {
+  font-family: Archivo, system-ui, sans-serif;
+  font-weight: 600;
+  font-variation-settings: 'wdth' 96;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+.t-display {
+  font-family: Archivo, system-ui, sans-serif;
+  font-weight: 600;
+  font-variation-settings: 'wdth' 98;
+  letter-spacing: -0.028em;
+  line-height: 1.0;
+}
+.t-title {
+  font-family: Archivo, system-ui, sans-serif;
+  font-weight: 600;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: -0.018em;
+  line-height: 1.15;
+}
+.t-meta {
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 1;
+}
+.t-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GRUPPIERTE LISTE
+   Eine Fläche, Zeilen durch Haarlinien getrennt, die erst nach
+   dem Bildbereich beginnen. Kein Stapel einzelner Kästen.
+   ══════════════════════════════════════════════════════════════ */
+.glist {
+  background: rgb(var(--surface));
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--lift-1);
+}
+.glist > * + * { position: relative; }
+.glist > * + *::before {
+  content: '';
+  position: absolute; left: var(--rule-inset, 16px); right: 0; top: 0;
+  height: 1px; background: rgb(var(--edge-soft));
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FLÄCHEN & MATERIAL
+   ══════════════════════════════════════════════════════════════ */
+.card    { background: rgb(var(--surface)); box-shadow: var(--lift-1); }
+.recess  { background: rgb(var(--recess)); }
+
+/* Schwebendes Chrome: Content scrollt darunter durch */
+.chrome {
+  background: rgb(var(--canvas) / .78);
+  backdrop-filter: blur(24px) saturate(1.7);
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+}
+/* Scroll-Kante statt harter Trennlinie */
+.chrome-edge::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -18px; height: 18px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(var(--canvas) / .7), transparent);
+}
+/* Vibrancy: Text auf transluzentem Grund braucht mehr Gewicht */
+.on-chrome { font-weight: 600; letter-spacing: .005em; }
+
+/* Foto blutet in den Grund aus, statt an einer Kante zu enden */
+.bleed::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgb(var(--scrim) / .28) 0%,
+    rgb(var(--scrim) / .05) 26%,
+    rgb(var(--scrim) / .72) 72%,
+    rgb(var(--canvas)) 100%);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   INTERAKTION
+   Feedback beim Drücken, nicht beim Loslassen.
+   ══════════════════════════════════════════════════════════════ */
+.press    { transition: transform var(--t-press) var(--ease-out); }
+.press:active    { transform: scale(.972); }
+.press-sm:active { transform: scale(.94); }
+.press-row { transition: background-color var(--t-press) var(--ease-out); }
+.press-row:active { background: rgb(var(--ink) / .05); }
+
+.tap { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.no-sb::-webkit-scrollbar { display: none; }
+.no-sb { scrollbar-width: none; }
+
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0 }
+input[type=number] { -moz-appearance: textfield }
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 8px }
+
+/* ══════════════════════════════════════════════════════════════
+   ANIMATION
+   Nie von scale(0) — nichts erscheint aus dem Nichts.
+   ══════════════════════════════════════════════════════════════ */
+.enter { animation: enter var(--t-enter) var(--ease-out) both; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px) } }
+
+.sheet-in { animation: sheetIn var(--t-sheet) var(--ease-drawer) both; }
+@keyframes sheetIn { from { transform: translateY(100%) } }
+
+.pop-in { animation: popIn 300ms var(--ease-out) both; }
+@keyframes popIn { from { transform: scale(.96); opacity: 0 } }
+
+/* Stagger: Listen kaskadieren, statt gleichzeitig zu erscheinen */
+.stag > * { animation: enter var(--t-enter) var(--ease-out) both; }
+.stag > *:nth-child(1) { animation-delay: 0ms }
+.stag > *:nth-child(2) { animation-delay: 40ms }
+.stag > *:nth-child(3) { animation-delay: 80ms }
+.stag > *:nth-child(4) { animation-delay: 120ms }
+.stag > *:nth-child(5) { animation-delay: 155ms }
+.stag > *:nth-child(6) { animation-delay: 185ms }
+.stag > *:nth-child(n+7) { animation-delay: 210ms }
+
+/* Zwei-Phasen-Übungsanimation, mit Blur als Brücke */
+.phase-b { animation: phase 2.9s var(--ease-inout) infinite; }
+@keyframes phase { 0%,36% { opacity: 0 } 54%,94% { opacity: 1 } 100% { opacity: 0 } }
+
+/* Sparkline zeichnet sich */
+.spark-line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.1s var(--ease-out) .1s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0 } }
+
+/* Fotobehandlung: farbig, nur leicht zurückgenommen */
+.ph-hero  { filter: saturate(.9) contrast(1.05) brightness(1.28); }
+.ph-thumb { filter: saturate(.94) contrast(1.07) brightness(1.12); }
+
+@media (hover: hover) and (pointer: fine) {
+  .hov:hover { background: rgb(var(--ink) / .04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important }
+  .phase-b { opacity: 1; animation: none }
+  .spark-line { stroke-dashoffset: 0; animation: none }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .chrome { background: rgb(var(--canvas)); backdrop-filter: none; }
+}
